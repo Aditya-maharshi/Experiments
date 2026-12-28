@@ -39,9 +39,7 @@ There are two main flavors of version control systems.
 - **The Big Flaw:** If the central server goes down, nobody can work or save their changes. It's a single point of failure.
     
 
-Code snippet
-
-```
+```mermaid
 graph TD
     A[Central Server]
     A --> B[Dev 1's Laptop]
@@ -58,9 +56,7 @@ graph TD
 - **The Big Advantage:** If the main server is offline, you can still work, commit changes, and view history on your local machine. You can even share changes directly with another developer. It's faster and more flexible.
     
 
-Code snippet
-
-```
+```mermaid
 graph TD
     subgraph Dev 1's Laptop
         A1[Full Project History]
@@ -122,9 +118,7 @@ Git works on all major operating systems. The process is straightforward.
     
     - Open your terminal and run the following command:
         
-        Bash
-        
-        ```
+        ```bash
         sudo apt-get update
         sudo apt-get install git
         ```
@@ -138,17 +132,13 @@ Open your terminal (or Git Bash on Windows) and run these two commands, replacin
 
 1. **Set your username:** This is just your name, not a unique username for a website.
     
-    Bash
-    
-    ```
+    ```bash
     git config --global user.name "Your Name"
     ```
     
 2. **Set your email:** Use the email you plan to use for services like GitHub.
     
-    Bash
-    
-    ```
+    ```bash
     git config --global user.email "youremail@example.com"
     ```
     
@@ -159,9 +149,7 @@ The `--global` flag means this setting will apply to every Git project on your c
 
 Historically, the default branch in Git was called `master`. The industry is now moving towards using `main`. Let's set that as our default.
 
-Bash
-
-```
+```bash
 git config --global init.defaultBranch main
 ```
 
@@ -169,9 +157,7 @@ git config --global init.defaultBranch main
 
 To make sure everything is working, run this command:
 
-Bash
-
-```
+```bash
 git --version
 ```
 
@@ -183,9 +169,7 @@ git version 2.42.0.windows.1
 
 To see the name and email you just configured, you can run:
 
-Bash
-
-```
+```bash
 git config --list
 ```
 
@@ -305,18 +289,14 @@ Before we create our repository, you'll need to know three basic terminal comman
 
 1. Create a new folder for your project.
     
-    Bash
-    
-    ```
+    ```bash
     mkdir my-first-repo
     cd my-first-repo
     ```
     
 2. Now, tell Git to start tracking this folder.
     
-    Bash
-    
-    ```
+    ```bash
     git init
     ```
     
@@ -342,9 +322,7 @@ Let's simulate making a change.
     
     This is your most-used command. It tells you what's going on.
     
-    Bash
-    
-    ```
+    ```bash
     git status
     ```
     
@@ -366,9 +344,7 @@ Let's simulate making a change.
     
     Let's move our change from the Working Directory to the Staging Area.
     
-    Bash
-    
-    ```
+    ```bash
     git add story.txt
     ```
     
@@ -376,9 +352,7 @@ Let's simulate making a change.
     
 4. **Check the status again.**
     
-    Bash
-    
-    ```
+    ```bash
     git status
     ```
     
@@ -398,9 +372,7 @@ Let's simulate making a change.
     
     Now we'll take the snapshot from the Staging Area and save it permanently to our repository's history.
     
-    Bash
-    
-    ```
+    ```bash
     git commit -m "Initial commit: Add story.txt"
     ```
     
@@ -421,9 +393,7 @@ Congratulations, you've made your first commit!
 
 How do you see the snapshots you've saved?
 
-Bash
-
-```
+```bash
 git log
 ```
 
@@ -439,9 +409,7 @@ Date:   Thu Oct 16 14:30:00 2025 +0530
 
 This shows you the full commit ID, the author, date, and the message. For a quick summary, use:
 
-Bash
-
-```
+```bash
 git log --oneline
 ```
 
@@ -457,9 +425,7 @@ git log --oneline
     
     You git add'd a file by mistake. To un-stage it (move it from Staging back to Working Directory):
     
-    Bash
-    
-    ```
+    ```bash
     git restore --staged <file_name>
     ```
     
@@ -467,9 +433,7 @@ git log --oneline
     
     You've edited a file but decide you want to throw away all the changes you made since the last commit.
     
-    Bash
-    
-    ```
+    ```bash
     # WARNING: This will permanently delete your changes in that file.
     git restore <file_name>
     ```
@@ -478,9 +442,7 @@ git log --oneline
     
     If you just committed and realized you made a mistake in the message:
     
-    Bash
-    
-    ```
+    ```bash
     git commit --amend -m "A better commit message"
     ```
     
@@ -515,11 +477,7 @@ You've edited a file, but before you run `git add`, you want to see exactly _wha
 
 This is the most common use. It compares your "workbench" (Working Directory) to your "photographer's canvas" (Staging Area).
 
-Bash
-
-Bash
-
-```
+```bash
 # This shows all changes you haven't staged yet
 git diff
 ```
@@ -549,11 +507,7 @@ index 5a1b3c4..e9a8f7b 100644
 
 You've used git add, and now you want to double-check what's in that snapshot you're about to commit. This compares your Staging Area to your Repository (last commit).
 
-Bash
-
-Bash
-
-```
+```bash
 # Shows changes that are staged and ready to be committed
 git diff --staged
 ```
@@ -573,11 +527,7 @@ Using Git's commands is cleaner because they _automatically stage the change_ fo
 
 **1. Deleting a file from Git's tracking:**
 
-Bash
-
-Bash
-
-```
+```bash
 # This removes the file from your working directory AND stages the deletion
 git rm story.txt
 ```
@@ -592,11 +542,7 @@ Changes to be committed:
 
 **2. Renaming a file in Git:**
 
-Bash
-
-Bash
-
-```
+```bash
 # This renames the file AND stages the move
 git mv story.txt chapter1.txt
 ```
@@ -651,9 +597,7 @@ Let's try it.
     
     Let's create a branch to add a new character to our story.
     
-    Bash
-    
-    ```
+    ```bash
     git branch add-character
     ```
     
@@ -663,9 +607,7 @@ Let's try it.
     
     To start working on the branch, you need to switch to it.
     
-    Bash
-    
-    ```
+    ```bash
     git switch add-character
     ```
     
@@ -689,9 +631,7 @@ Let's try it.
     
     Now, do the usual add/commit cycle:
     
-    Bash
-    
-    ```
+    ```bash
     git add story.txt
     git commit -m "Feat: Add dragon character"
     ```
@@ -709,11 +649,7 @@ Let's try it.
 
 	**4. Renaming a Branch (git branch -m)** If you make a typo or want to rename your current branch, you can use the `-m` (move) flag.
 
-Bash
-
-Bash
-
-```
+```bash
 # Renames your current branch to <new-branch-name>
 git branch -m <new-branch-name>
 ```
@@ -722,9 +658,7 @@ This is very commonly used to rename the old default `master` branch to `main` i
 
 5. **Switch back to `main`.**
     
-    Bash
-    
-    ```
+    ```bash
     git switch main
     ```
     
@@ -737,9 +671,7 @@ You've finished your feature on the `add-character` branch, and now you want to 
 
 1. **First, switch to the branch you want to merge INTO.** We want to update `main`, so:
     
-    Bash
-    
-    ```
+    ```bash
     git switch main
     ```
     
@@ -747,9 +679,7 @@ You've finished your feature on the `add-character` branch, and now you want to 
     
     Tell Git which branch you want to merge into your current branch (main).
     
-    Bash
-    
-    ```
+    ```bash
     git merge add-character
     ```
     
@@ -777,9 +707,7 @@ What happens if you make a change on `main` _while_ someone else makes a conflic
     
 4. Now, try to merge it back:
     
-    Bash
-    
-    ```
+    ```bash
     git switch main
     git merge change-weather
     ```
@@ -827,11 +755,7 @@ You've now successfully resolved a merge conflict
 
 Before you merge, you might want to see a summary of _all_ the differences between your feature branch and `main`. You can ask Git to show you a `diff` of the two branch "tips."
 
-Bash
-
-Bash
-
-```
+```bash
 # Shows all changes between main and the add-character branch
 git diff main..add-character
 ```
@@ -1025,9 +949,7 @@ That's where **forking** comes in.
 5. **Pull Request:** You then open a **Pull Request** from your fork back to the original project, asking them to review and merge your changes.
     
 
-Code snippet
-
-```
+```mermaid
 graph TD
     subgraph Original Project (e.g., react/react)
         A[Main Repository]
@@ -1172,11 +1094,7 @@ While a tag is just a pointer for developers5, a **Release** is a formal package
 
 1. Tag your code: You finish your work for the new version and tag the main branch.
     
-    Bash
-    
-    Bash
-    
-    ```
+    ```bash
     # Create an annotated tag for your new version
     git tag -a v1.0.1 -m "Version 1.0.1 Bug fixes for release"
     # Push the tag to GitHub
@@ -1232,9 +1150,7 @@ You know that `git merge` creates a "merge commit" that ties two branches togeth
 - **Rebase:** Imagine your lane of traffic is magically lifted and placed at the end of the other lane, creating one long, single line of cars.
     
 
-Code snippet
-
-```
+```mermaid
 graph TD
     subgraph Before
         A[main] --> B
@@ -1259,9 +1175,7 @@ graph TD
     
 3. Then, run the rebase command:
     
-    Bash
-    
-    ```
+    ```bash
     # While on your feature branch
     git rebase origin/main
     ```
@@ -1281,9 +1195,7 @@ You're in the middle of a complex feature when your boss runs over: "There's a c
 
 1. **Save your work:**
     
-    Bash
-    
-    ```
+    ```bash
     git stash save "Working on new login form"
     ```
     
@@ -1291,9 +1203,7 @@ You're in the middle of a complex feature when your boss runs over: "There's a c
     
 3. **Return to your work:**
     
-    Bash
-    
-    ```
+    ```bash
     # Switch back to your feature branch
     git switch feature-login-form
     
@@ -1314,17 +1224,13 @@ Imagine your feature branch has five commits, but only one of them contains a cr
     
 2. Switch to the branch where you want to apply it.
     
-    Bash
-    
-    ```
+    ```bash
     git switch main
     ```
     
 3. Cherry-pick the commit.
     
-    Bash
-    
-    ```
+    ```bash
     git cherry-pick a8b3c1d
     ```
     
@@ -1337,25 +1243,19 @@ Tags are pointers to specific commits in history, like a permanent bookmark. The
 
 - **Create a lightweight tag:** Just a simple pointer.
     
-    Bash
-    
-    ```
+    ```bash
     git tag v1.0.1
     ```
     
 - **Create an annotated tag (recommended):** This creates a full object in the Git database with the tagger's name, email, date, and a message.
     
-    Bash
-    
-    ```
+    ```bash
     git tag -a v1.0.1 -m "Version 1.0.1 - Bug fixes for release"
     ```
     
 - **Pushing tags:** Tags are not pushed by default! You have to push them explicitly.
     
-    Bash
-    
-    ```
+    ```bash
     # Push a single tag
     git push origin v1.0.1
     
@@ -1383,9 +1283,7 @@ This is the Swiss Army knife of history manipulation. It lets you `reword`, `edi
 
 1. Run the command with the commit _before_ your messy sequence. `HEAD~5` means "the last 5 commits."
     
-    Bash
-    
-    ```
+    ```bash
     git rebase -i HEAD~5
     ```
     
@@ -1457,9 +1355,7 @@ Mistakes happen. You might delete a branch by accident, make a messy merge, or s
 
 1. **Run the command:**
     
-    Bash
-    
-    ```
+    ```bash
     git reflog
     ```
     
@@ -1476,9 +1372,7 @@ Mistakes happen. You might delete a branch by accident, make a messy merge, or s
     
 3. **Recover the commit:** To restore your branch to that point, simply reset to that hash.
     
-    Bash
-    
-    ```
+    ```bash
     # This brings your branch back to the state it was in at that commit.
     git reset --hard f9e8d7c
     ```
@@ -1492,11 +1386,7 @@ Your "lost" commit is now back as the tip of your branch. Crisis averted!
 
 This is where a "soft" reset is used. `HEAD~1` is Git's way of saying "the commit _before_ my current HEAD."
 
-Bash
-
-Bash
-
-```
+```bash
 # This will "un-commit" the last commit, but...
 # ...it KEEPS all your changes in your working directory!
 git reset HEAD~1
@@ -1514,9 +1404,7 @@ This is the safest way to undo a local commit. It moves the `HEAD` pointer back 
 
 Git creates a special pointer called `ORIG_HEAD` every time it does a potentially dangerous operation, like a merge or a reset. This points to where you were right before the operation.
 
-Bash
-
-```
+```bash
 # This will reset your branch to the commit right before you ran `git merge`.
 # The --hard flag will also clean your working directory of the merged files.
 git reset --hard ORIG_HEAD
@@ -1528,9 +1416,7 @@ What if you already pushed the bad merge?
 
 If the merge is already on the remote, do not use git reset. Rewriting shared history is a cardinal sin. Instead, you should create a new commit that undoes the changes from the bad merge. This is done with git revert.
 
-Bash
-
-```
+```bash
 # -m 1 tells Git that in this merge commit (which has two parents),
 # we want to keep the history from the first parent (the main branch).
 # The merge commit hash can be found with `git log`.
@@ -1560,9 +1446,7 @@ This creates a new commit that says, "I am undoing everything that happened in t
     
 - **The Fix:** You need to integrate the remote changes first.
     
-    Bash
-    
-    ```
+    ```bash
     git pull
     ```
     
@@ -1575,9 +1459,7 @@ This creates a new commit that says, "I am undoing everything that happened in t
     
 - **The Fix:** If you want to save the work you've done in this state, you just need to create a new branch right where you are.
     
-    Bash
-    
-    ```
+    ```bash
     # This creates a new branch and switches to it, re-attaching your HEAD.
     git switch -c my-new-feature-branch
     ```

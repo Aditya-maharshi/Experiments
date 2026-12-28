@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="CS &amp; Software Engineering Notes">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#131B29"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58A6FF"/>
+      <stop offset="60%" stop-color="#BC8CFF"/>
+      <stop offset="100%" stop-color="#58A6FF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#161B22" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="240" rx="12" fill="url(#bg)"/>
+  <rect width="1200" height="240" rx="12" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="238" rx="11" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <!-- Subtle git branch motif on right -->
+  <g transform="translate(900, 56)" stroke-linecap="round">
+    <line x1="36" y1="20" x2="36" y2="112" stroke="#58A6FF" stroke-width="2.5"/>
+    <path d="M 36 44 C 76 44, 76 68, 116 68 L 196 68" fill="none" stroke="#BC8CFF" stroke-width="2.2"/>
+    <path d="M 196 68 C 160 68, 160 100, 36 100" fill="none" stroke="#30363D" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle cx="36" cy="24" r="7" fill="#0D1117" stroke="#58A6FF" stroke-width="2.5"/>
+    <circle cx="36" cy="64" r="7" fill="#0D1117" stroke="#58A6FF" stroke-width="2.5"/>
+    <circle cx="36" cy="104" r="7" fill="#58A6FF"/>
+    <circle cx="128" cy="68" r="7" fill="#0D1117" stroke="#BC8CFF" stroke-width="2.5"/>
+    <circle cx="196" cy="68" r="7" fill="#BC8CFF"/>
+    <text x="54" y="28" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">git</text>
+    <text x="142" y="54" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">open-source</text>
+  </g>
+
+  <rect x="56" y="54" width="48" height="4" rx="2" fill="url(#bar)"/>
+  <text x="56" y="110" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="0.5">Engineering Notes</text>
+  <text x="56" y="146" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18">Structured Study Guides · Git · Version Control · Open-Source Workflows</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+    <rect x="56" y="172" width="128" height="26" rx="5" fill="#161B22" stroke="#30363D"/>
+    <text x="120" y="189" text-anchor="middle" fill="#58A6FF">Version Control</text>
+    <rect x="194" y="172" width="108" height="26" rx="5" fill="#161B22" stroke="#30363D"/>
+    <text x="248" y="189" text-anchor="middle" fill="#BC8CFF">Open Source</text>
+  </g>
+</svg>

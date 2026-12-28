@@ -137,8 +137,6 @@ Finally, remember open source is about community.
     
 - **Licenses (The "Legal" Bit):** You'll see a `LICENSE` file in every repo. This is the legal text that says what you can _do_ with the code. You don't need to be a lawyer, just know that **permissive** licenses (like **MIT**) let you do almost anything, while **copyleft** licenses (like **GPL**) require you to also open-source your own project if you use their code.
     
-You're right to ask. I gave you the "what" and "how," but I left out some of the common *feelings* and *hurdles* that stop people. Let's cover those.
-
 ### The First *Real* Hurdle: Your Local Setup
 
 After you `clone` a project, you'll often have to get it running on your own computer. This can be the most frustrating part, and it's where **many beginners get stuck**.
@@ -173,5 +171,5 @@ I mentioned "projects you use" and "good first issues." Here are a few more ways
 * **Hacktoberfest:** Every October, many open-source projects create easy tasks for beginners. It's a month-long event designed to get you started.
 
 
-This notes  covers the concept, the *why*, the *how*, the *process*, the *etiquette*, the *common frustrations*, and the *mental blockers*.
+These notes cover the concept, the *why*, the *how*, the *process*, the *etiquette*, the *common frustrations*, and the *mental blockers*.
 
